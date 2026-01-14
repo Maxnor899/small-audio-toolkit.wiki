@@ -34,6 +34,7 @@ JSON Export (+ optional visualization)
         params:
           ...
 </code></pre><hr><h2>Step 7 — Verify Full Integration</h2><p>Checklist:</p><ul><li><p>the method runs without visualization</p></li><li><p>the method runs with <code inline="">visualization.enabled = true</code></p></li><li><p>results are present in <code inline="">results.json</code></p></li><li><p>no critical information is lost</p></li></ul><hr><h2>Summary</h2>
+
 Element | Location
 -- | --
 Computation | analyses/*.py
