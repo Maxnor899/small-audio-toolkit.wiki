@@ -3,7 +3,7 @@ You may find here some how-to related pages, in french and in english.
 **how to use the tool :**
 - [How To Use the Audio Analysis Toolkit](https://github.com/Maxnor899/small-audio-toolkit/wiki/How-To-Use-the-Audio-Analysis-Toolkit)
 
-**how to the report generator :**
+**how to use the report generator :**
 - [Generating reports](https://github.com/Maxnor899/small-audio-toolkit/wiki/How-To-generate-analysis-reports)
 
 **how to do things when working on analysis :**
