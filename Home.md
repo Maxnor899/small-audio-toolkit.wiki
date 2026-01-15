@@ -15,4 +15,4 @@ You may find here some how-to related pages, in french and in english.
 - [How to add a new visualization](https://github.com/Maxnor899/small-audio-toolkit/wiki/How-to-add-a-new-visualization)
 
 **Real usecase example :**
-- [run all protocols with contexts](https://github.com/Maxnor899/small-audio-toolkit/wiki/Real-Usecase)
+- [run all protocols with contexts](https://github.com/Maxnor899/small-audio-toolkit/wiki/Running-All-Example-Protocols-With-Multiple-Contexts)
