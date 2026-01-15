@@ -13,3 +13,6 @@ You may find here some how-to related pages, in french and in english.
 **how to do things when working on visualizations :**
 - [Comment ajouter une nouvelle visualisation](https://github.com/Maxnor899/small-audio-toolkit/wiki/Comment-creer-une-nouvelle-visualisation.)
 - [How to add a new visualization](https://github.com/Maxnor899/small-audio-toolkit/wiki/How-to-add-a-new-visualization)
+
+**Real usecase example :**
+- [real usecase](https://github.com/Maxnor899/small-audio-toolkit/wiki/Real-Usecase)
