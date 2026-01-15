@@ -1,6 +1,6 @@
 You may find here some how-to related pages, in french and in english.
 
-**how to do use the tool :**
+**how to use the tool :**
 - [How To Use the Audio Analysis Toolkit](https://github.com/Maxnor899/small-audio-toolkit/wiki/How-To-Use-the-Audio-Analysis-Toolkit)
 
 **how to do things when working on analysis :**
