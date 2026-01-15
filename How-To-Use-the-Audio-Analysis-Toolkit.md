@@ -45,7 +45,7 @@ No preprocessing (resampling, channel folding, normalization) is assumed unless 
 
 The YAML configuration defines **what is executed**.
 
-please, please, please read [the yaml doc](https://github.com/Maxnor899/small-audio-toolkit/blob/main/docs/YAML_Configuration_Methodology.md) to understand how important it is
+please, please, please read [the yaml doc](https://github.com/Maxnor899/small-audio-toolkit/blob/main/docs/technical/01_ANALYSIS_PROTOCOL.md) to understand how important it is
 
 Typical structure:
 
