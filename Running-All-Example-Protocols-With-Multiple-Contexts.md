@@ -1,5 +1,3 @@
-# Running All Example Protocols With Multiple Contexts
-
 This document describes how to run **all example analysis protocols**
 on a single audio file (`example.flac`) and then generate **two different
 contextual report interpretations** for each protocol.
