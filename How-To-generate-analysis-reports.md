@@ -1,5 +1,3 @@
-# How To — Generate Analysis Reports
-
 This document describes **step by step** how to generate objective,
 reproducible analysis reports from an existing analysis run.
 
