@@ -54,8 +54,29 @@ Each output directory now contains:
 - `results.json`
 - optional visualizations
 - `config_used.json`
+- **generated visualizations** (PNG images) when visualization is enabled
 
----
+### Generated Visualizations
+
+When `visualization.enabled: true` is set in the protocol configuration,
+the analysis phase automatically generates **PNG image files**.
+
+These images include, depending on the protocol:
+
+- waveforms
+- spectra
+- time–frequency representations (STFT, CQT, wavelets)
+- modulation plots
+- inter-channel relationship plots
+
+Images are saved in:
+
+```text
+output/<run_name>/visualizations/
+```
+
+Visualization generation is **independent from report generation**.
+Images are produced once and reused for all contextual reports.
 
 ## Phase 2 — Generate Reports With Contexts
 
