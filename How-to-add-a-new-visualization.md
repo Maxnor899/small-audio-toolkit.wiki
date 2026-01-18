@@ -1,13 +1,149 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Adding Visualizations</h1><p>This document explains how to add <strong>descriptive visualizations</strong> to the project, without modifying analyses or introducing interpretation.</p><p>Visualization is:</p><ul><li><p><strong>optional</strong>,</p></li><li><p><strong>non-intrusive</strong>,</p></li><li><p>strictly based on already computed data.</p></li></ul><hr><h2>Fundamental Principle</h2><p>Analyses compute data.<br>Visualizations <strong>represent</strong> it.</p><p>No analytical computation must be moved to the graphical layer.</p><hr><h2>Involved Files</h2><ul><li><p><code inline="">audio_toolkit/visualization/plots.py</code> → implementation of all plots</p></li><li><p><code inline="">audio_toolkit/engine/runner.py</code> → visualization triggering</p></li><li><p><code inline="">audio_toolkit/engine/results.py</code> → data transport</p></li></ul><p> All plot implementations must be done <strong>exclusively</strong> in <code inline="">plots.py</code>.</p><hr><h2>Where Visualization Data Comes From</h2><p>Data used for plotting comes from:</p><ul><li><p><code inline="">visualization_data</code> in <code inline="">AnalysisResult</code>, or</p></li><li><p>exceptionally from <code inline="">measurements</code> (if lightweight and already serializable).</p></li></ul><p>If required data does not exist:<br> add it <strong>in the analysis</strong>, not in the plot.</p><hr><h2>Step 1 — Identify the Plot Type</h2><p>Common plot types:</p><ul><li><p>time series</p></li><li><p>frequency spectrum</p></li><li><p>time-frequency representation</p></li><li><p>histogram</p></li><li><p>matrix / heatmap</p></li></ul><p>Each type corresponds to a <strong>clear data pattern</strong>.</p><hr><h2>Step 2 — Add a Plot Function in <code inline="">plots.py</code></h2><p>Create a function <code inline="">plot_&lt;name&gt;</code> that:</p><ul><li><p>receives only plot-ready data,</p></li><li><p>creates the matplotlib figure,</p></li><li><p>saves it using the existing helper,</p></li><li><p>explicitly closes the figure.</p></li></ul><p>No dependency on the runner or analysis.</p><hr><h2>Step 3 — Expose the Plot via <code inline="">Visualizer</code></h2><p>In <code inline="">plots.py</code>, add the corresponding method to the <code inline="">Visualizer</code> class.</p><p>Wrapper responsibilities:</p><ul><li><p>inject <code inline="">dpi</code>, <code inline="">formats</code>, <code inline="">figsize</code> from configuration,</p></li><li><p>simplify runner code.</p></li></ul><hr><h2>Step 4 — Trigger Visualization in the Runner</h2><p>In <code inline="">engine/runner.py</code>:</p><ul><li><p>detect the presence of <code inline="">visualization_data</code>,</p></li><li><p>identify the method (<code inline="">method identifier</code>),</p></li><li><p>call the appropriate <code inline="">Visualizer</code> method.</p></li></ul><p>The runner performs <strong>no computation</strong>, only orchestration.</p><hr><h2>Channel Handling</h2><ul><li><p>If <code inline="">visualization_data</code> is channel-indexed:</p><ul><li><p>iterate over channels</p></li></ul></li><li><p>If data is global:</p><ul><li><p>generate a single plot</p></li></ul></li></ul><p>The choice is made <strong>in the analysis</strong>, not in the plot.</p><hr><h2>Generated File Organization</h2><p>Best practices:</p><ul><li><p>one folder per method</p></li><li><p>one file per channel and per plot type</p></li></ul><p>Examples:</p><ul><li><p><code inline="">spectral/fft_global_left.png</code></p></li><li><p><code inline="">time_frequency/stft_right.png</code></p></li></ul><hr><h2>Graph Design Rules</h2><ul><li><p>descriptive titles only</p></li><li><p>explicitly labeled axes</p></li><li><p>no colors or annotations suggesting conclusions</p></li><li><p>no hard-coded interpretative thresholds</p></li></ul><hr><h2>Validation Checklist</h2><ul><li><p>plots work even if <code inline="">visualization.enabled = false</code></p></li><li><p>no data is modified during plotting</p></li><li><p>all figures are closed (<code inline="">plt.close</code>)</p></li><li><p>code depends only on <code inline="">plots.py</code></p></li></ul><hr><h2>Summary</h2>
+# Adding Visualizations (Code-Accurate)
 
-Action | File
--- | --
-Add a plot | plots.py
-Configure appearance | YAML → Visualizer
-Trigger | runner.py
+This document explains how to add **descriptive visualizations** to the project, without modifying analyses to introduce interpretation.
 
-<hr><p>This guide defines <strong>the only valid way</strong> to add visualizations to the project.</p></body></html><!--EndFragment-->
-</body>
-</html>
+Visualization is:
+
+- **optional**,
+- **non-intrusive**,
+- strictly based on already computed data.
+
+---
+
+## Fundamental Principle
+
+Analyses compute data.  
+Visualizations **represent** it.
+
+No analytical computation must be moved to the graphical layer.
+
+---
+
+## Involved Files
+
+- `audio_toolkit/visualization/plots.py` → implementation of all plots (matplotlib lives here)
+- `audio_toolkit/engine/runner.py` → visualization orchestration / dispatch
+- `audio_toolkit/engine/results.py` → data transport (`AnalysisResult`)
+
+All plot implementations must be done **exclusively** in `plots.py`.
+
+---
+
+## Where Visualization Data Comes From (Current Implementation)
+
+In the current code, the runner triggers plots using **`AnalysisResult.visualization_data`**.
+
+If required data does not exist, **add it in the analysis**, not in the plot (and store critical values in `measurements` as well, because `visualization_data` may be dropped during JSON export).
+
+> Note (code-accurate): plotting directly from `measurements` is a *design possibility*, but it is **not** part of the current automatic plotting path unless you also update the runner to read it.
+
+---
+
+## Step 1 — Identify the Plot Type
+
+Common plot types:
+
+- time series
+- frequency spectrum
+- time-frequency representation
+- histogram
+- matrix / heatmap
+
+Each type corresponds to a **clear data pattern** that should already be computed by the analysis.
+
+---
+
+## Step 2 — Add a Plot Function in `plots.py`
+
+Create a function `plot_<name>` that:
+
+- receives only plot-ready data,
+- creates the matplotlib figure,
+- saves it using the existing helper(s),
+- explicitly closes the figure (`plt.close(fig)`).
+
+No dependency on the runner or the analysis layer.
+
+---
+
+## Step 3 — Expose the Plot via `Visualizer`
+
+In `plots.py`, add the corresponding method to the `Visualizer` class.
+
+Wrapper responsibilities:
+
+- inject `dpi`, `formats`, `figsize` from configuration,
+- keep figure saving / naming consistent,
+- simplify runner code.
+
+---
+
+## Step 4 — Trigger Visualization in the Runner (Code-Accurate)
+
+In `audio_toolkit/engine/runner.py`, visualizations are triggered by a **method-identifier dispatch**.
+
+To enable automatic plotting for a new analysis method:
+
+1. Ensure the analysis returns an `AnalysisResult` with `visualization_data` populated (plot-ready).
+2. In the runner’s visualization dispatch (currently implemented as `if method == "..."` cases), add a new branch for your method identifier.
+3. In that branch, call the appropriate `Visualizer` method and pass the `visualization_data` (and any needed config-derived values already available to the runner).
+
+The runner performs **no DSP computation**; it only selects the right plot function and passes precomputed data.
+
+---
+
+## Channel Handling
+
+- If `visualization_data` is channel-indexed:
+  - iterate over channels in the runner (or inside the Visualizer wrapper, if that’s the chosen convention for that plot)
+- If data is global:
+  - generate a single plot
+
+The choice of *channel-indexed vs global* must be made **in the analysis** (i.e., by how it structures `visualization_data`), not by recomputing or reshaping data in the plot function.
+
+---
+
+## Generated File Organization
+
+Best practices:
+
+- one folder per method
+- one file per channel and per plot type
+
+Examples:
+
+- `spectral/fft_global_left.png`
+- `time_frequency/stft_right.png`
+
+---
+
+## Graph Design Rules
+
+- descriptive titles only
+- explicitly labeled axes
+- no annotations suggesting conclusions
+- no hard-coded interpretative thresholds
+
+---
+
+## Validation Checklist (Code-Accurate)
+
+- when `visualization.enabled = true`, your plots are generated for the new method
+- when `visualization.enabled = false`, the pipeline runs normally (no plot code is executed)
+- no data is modified during plotting (read-only usage)
+- all figures are closed (`plt.close`)
+- matplotlib code lives only in `plots.py`
+
+---
+
+## Summary
+
+| Action | File |
+|------|------|
+| Add plot function + wrapper | `plots.py` |
+| Ensure plot-ready data exists | analysis → `AnalysisResult.visualization_data` |
+| Enable automatic plotting for a method | `runner.py` (dispatch branch) |
+
+---
+
+This guide defines the **code-accurate** way to add visualizations to the project.
