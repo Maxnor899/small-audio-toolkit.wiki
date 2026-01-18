@@ -58,17 +58,17 @@ It does not influence measurements or report logic.
 
 If no protocol file is provided, no methodology guide is generated.
 
-- **Contextual references file** (`--context`)
+- **Contextual references files** (`--context`)
 
-A YAML file defining external reference ranges, notes, and sources.
+A Path pointing at all YAML file defining external reference ranges, notes, and sources.
 
-This file is used only to:
+Those files are used only to:
 - position measured values relative to reference intervals,
 - provide neutral contextual notes.
 
 It never alters measured data.
 
-If no contextual reference file is provided, no contextual positioning report is generated.
+If no contextual reference file path is provided, no contextual positioning report is generated.
 
 ---
 
