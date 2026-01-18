@@ -1,3 +1,5 @@
+# DEPRECATED --> will be updated
+
 This document describes how to run **all example analysis protocols**
 on a single audio file (`example.flac`) and then generate **two different
 contextual report interpretations** for each protocol.
