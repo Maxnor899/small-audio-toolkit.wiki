@@ -1,4 +1,4 @@
-# How To Use the Audio Analysis Toolkit
+# How To Use the Audio Analysis Toolkit (this doc is in progress)
 
 This document provides a **practical, end‑to‑end guide** to using the toolkit: from configuration to execution and result inspection.
 
@@ -29,6 +29,13 @@ Optional Visualizations
 
 ---
 
+## before all
+
+copy the entire 'small-audio-toolkit' repository to some place of your convenience
+let's say C:\
+so you got a c:\small-audio-toolkit\...
+then copy the c:\small-audio-toolkit\Analysis_examples at the same level and rename it c:\small-audio-toolkit\Analysis
+
 ## Step 1 — Prepare the Input Audio
 
 The toolkit expects:
@@ -36,6 +43,7 @@ The toolkit expects:
 * one or more audio files,
 * readable by the underlying audio backend,
 * mono or multi‑channel (handled transparently).
+input audio should be placed in 
 
 No preprocessing (resampling, channel folding, normalization) is assumed unless explicitly configured.
 
