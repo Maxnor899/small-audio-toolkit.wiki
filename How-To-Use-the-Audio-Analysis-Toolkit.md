@@ -32,9 +32,13 @@ Optional Visualizations
 ## before all
 
 copy the entire 'small-audio-toolkit' repository to some place of your convenience
+
 let's say C:\
+
 so you got a c:\small-audio-toolkit\...
+
 then copy the c:\small-audio-toolkit\Analysis_examples at the same level and rename it c:\small-audio-toolkit\Analysis
+
 
 ## Step 1 — Prepare the Input Audio
 
