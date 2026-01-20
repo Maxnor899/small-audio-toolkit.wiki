@@ -40,8 +40,10 @@ The toolkit expects:
 
 No preprocessing (resampling, channel folding, normalization) is assumed unless explicitly configured.
 
+
 for demonstration purposes put your audio file in :
 input audio should be placed in small-audio-toolkit\Analysis_Workspace\04_input_sounds
+
 ---
 
 ## Step 2 — Configure or select the protocol (YAML)
@@ -76,8 +78,10 @@ Rules:
 * parameters override method defaults,
 * execution order follows the configuration order.
 
+
 for demonstration purposes use the "protocol_baseline_full.yaml" file in :
 small-audio-toolkit\Analysis_Workspace\01_protocols\01_Baseline
+
 
 ---
 
@@ -101,8 +105,10 @@ If disabled:
 ---
 ## Step 4 — define the result output folder
 
+
 for demonstration purposes use this output folder :
 small-audio-toolkit\Analysis_Workspace\05_results\test1
+
 
 ---
 ## Step 5 — Run the Pipeline
