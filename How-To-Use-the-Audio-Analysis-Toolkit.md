@@ -1,5 +1,3 @@
-# How To Use the Audio Analysis Toolkit (this doc is in progress)
-
 This document provides a **practical, end‑to‑end guide** to using the toolkit: from configuration to execution and result inspection.
 
 It complements:
@@ -42,7 +40,8 @@ No preprocessing (resampling, channel folding, normalization) is assumed unless 
 
 
 for demonstration purposes put your audio file in :
-input audio should be placed in small-audio-toolkit\Analysis_Workspace\04_input_sounds
+small-audio-toolkit\Analysis_Workspace\04_input_sounds
+or use the provided one small-audio-toolkit\Analysis_Workspace\04_input_sounds\sound.wav
 
 ---
 
@@ -79,8 +78,10 @@ Rules:
 * execution order follows the configuration order.
 
 
-for demonstration purposes use the "protocol_baseline_full.yaml" file in :
+for demonstration purposes, we will use an existing one named "protocol_baseline_full.yaml" file in :
 small-audio-toolkit\Analysis_Workspace\01_protocols\01_Baseline
+
+but you could have edited your own one, and in this case, the good location should be small-audio-toolkit\Analysis_Workspace\01_protocols\02_Focused\your_protocol.yaml
 
 
 ---
@@ -123,6 +124,10 @@ Execution is handled by the runner:
 
 The runner performs **no analysis logic**.
 
+in a CMD window , go to your_path\small-audio-toolkit\
+use the following command : 
+python 01_run_analysis.py Analysis_Workspace\04_input_sounds\sound.wav --config Analysis_Workspace\01_protocols\01_Baseline\protocol_baseline_full.yaml --output Analysis_Workspace\05_results\test1
+and let the process run.
 ---
 
 ## Step 6 — Inspect Results
@@ -137,9 +142,13 @@ All outputs are exported as structured JSON:
 
 The JSON is the **primary, authoritative output**.
 
+in this demonstration contextt the results will be located in :
+small-audio-toolkit\Analysis_Workspace\05_results\test1
+
+
 ---
 
-### Visual Outputs (If Enabled)
+### About Visual Outputs (If Enabled)
 
 Generated plots:
 
@@ -201,7 +210,7 @@ Use this mode for:
 
 | Task             | Responsibility      |
 | ---------------- | ------------------- |
-| Define what runs | YAML configuration  |
+| Define what runs | YAML protocol       |
 | Compute data     | Analyses            |
 | Orchestrate      | Runner              |
 | Store results    | JSON export         |
