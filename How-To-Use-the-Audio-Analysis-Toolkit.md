@@ -39,9 +39,9 @@ The toolkit expects:
 No preprocessing (resampling, channel folding, normalization) is assumed unless explicitly configured.
 
 
-for demonstration purposes put your audio file in :
-small-audio-toolkit\Analysis_Workspace\04_input_sounds
-or use the provided one small-audio-toolkit\Analysis_Workspace\04_input_sounds\sound.wav
+> for demonstration purposes put your audio file in :
+> small-audio-toolkit\Analysis_Workspace\04_input_sounds
+> or use the provided one small-audio-toolkit\Analysis_Workspace\04_input_sounds\sound.wav
 
 ---
 
