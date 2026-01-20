@@ -51,6 +51,7 @@ The YAML protocol defines **what is executed**.
 
 please, please, please read :
 [the protocol doc](https://github.com/Maxnor899/small-audio-toolkit/blob/main/docs/03_technical/01_ANALYSIS_PROTOCOL.md) to understand how important it is
+
 and also, if you dare, [the protocol schema description](https://github.com/Maxnor899/small-audio-toolkit/blob/main/docs/03_technical/06_ANALYSIS_PROTOCOL_SCHEMA.md)
 
 Typical structure:
