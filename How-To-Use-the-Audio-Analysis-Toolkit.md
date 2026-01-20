@@ -78,10 +78,10 @@ Rules:
 * execution order follows the configuration order.
 
 
-for demonstration purposes, we will use an existing one named "protocol_baseline_full.yaml" file in :
-small-audio-toolkit\Analysis_Workspace\01_protocols\01_Baseline
+> for demonstration purposes, we will use an existing one named "protocol_baseline_full.yaml" file in :
+> small-audio-toolkit\Analysis_Workspace\01_protocols\01_Baseline
 
-but you could have edited your own one, and in this case, the good location should be small-audio-toolkit\Analysis_Workspace\01_protocols\02_Focused\your_protocol.yaml
+> but you could have edited your own one, and in this case, the good location should be small-audio-toolkit\Analysis_Workspace\01_protocols\02_Focused\your_protocol.yaml
 
 
 ---
@@ -107,8 +107,8 @@ If disabled:
 ## Step 4 — define the result output folder
 
 
-for demonstration purposes use this output folder :
-small-audio-toolkit\Analysis_Workspace\05_results\test1
+> for demonstration purposes use this output folder :
+> small-audio-toolkit\Analysis_Workspace\05_results\test1
 
 
 ---
@@ -124,10 +124,11 @@ Execution is handled by the runner:
 
 The runner performs **no analysis logic**.
 
-in a CMD window , go to your_path\small-audio-toolkit\
-use the following command : 
-python 01_run_analysis.py Analysis_Workspace\04_input_sounds\sound.wav --config Analysis_Workspace\01_protocols\01_Baseline\protocol_baseline_full.yaml --output Analysis_Workspace\05_results\test1
-and let the process run.
+> in a CMD window , go to your_path\small-audio-toolkit\
+> use the following command : 
+> python 01_run_analysis.py Analysis_Workspace\04_input_sounds\sound.wav --config Analysis_Workspace\01_protocols\01_Baseline\protocol_baseline_full.yaml --output Analysis_Workspace\05_results\test1
+> and let the process run.
+
 ---
 
 ## Step 6 — Inspect Results
@@ -142,8 +143,8 @@ All outputs are exported as structured JSON:
 
 The JSON is the **primary, authoritative output**.
 
-in this demonstration contextt the results will be located in :
-small-audio-toolkit\Analysis_Workspace\05_results\test1
+> in this demonstration contextt the results will be located in :
+> small-audio-toolkit\Analysis_Workspace\05_results\test1
 
 
 ---
