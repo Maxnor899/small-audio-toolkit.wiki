@@ -29,16 +29,6 @@ Optional Visualizations
 
 ---
 
-## before all
-
-copy the entire 'small-audio-toolkit' repository to some place of your convenience
-
-let's say C:\
-
-so you got a c:\small-audio-toolkit\...
-
-then copy the c:\small-audio-toolkit\Analysis_examples at the same level and rename it c:\small-audio-toolkit\Analysis
-
 
 ## Step 1 — Prepare the Input Audio
 
@@ -47,15 +37,16 @@ The toolkit expects:
 * one or more audio files,
 * readable by the underlying audio backend,
 * mono or multi‑channel (handled transparently).
-input audio should be placed in 
 
 No preprocessing (resampling, channel folding, normalization) is assumed unless explicitly configured.
 
+for demonstration purposes put your audio file in :
+input audio should be placed in small-audio-toolkit\Analysis_Workspace\04_input_sounds
 ---
 
-## Step 2 — Configure the Analyses (YAML)
+## Step 2 — Configure or select the protocol (YAML)
 
-The YAML configuration defines **what is executed**.
+The YAML protocol defines **what is executed**.
 
 please, please, please read [the yaml doc](https://github.com/Maxnor899/small-audio-toolkit/blob/main/docs/technical/01_ANALYSIS_PROTOCOL.md) to understand how important it is
 
@@ -85,11 +76,14 @@ Rules:
 * parameters override method defaults,
 * execution order follows the configuration order.
 
+for demonstration purposes use the "protocol_baseline_full.yaml" file in :
+small-audio-toolkit\Analysis_Workspace\01_protocols\01_Baseline
+
 ---
 
-## Step 3 — Configure Visualization (Optional)
+## Optional Step 3 — Configure Visualization (in the protocol)
 
-Visualization is globally controlled via configuration:
+Visualization is globally controlled via the protocol in this paragraph:
 
 ```yaml
 visualization:
@@ -105,12 +99,17 @@ If disabled:
 * no figures are generated.
 
 ---
+## Step 4 — define the result output folder
 
-## Step 4 — Run the Pipeline
+for demonstration purposes use this output folder :
+small-audio-toolkit\Analysis_Workspace\05_results\test1
+
+---
+## Step 5 — Run the Pipeline
 
 Execution is handled by the runner:
 
-* loads configuration,
+* loads protocol,
 * builds the execution context,
 * dispatches analyses via the registry,
 * collects results,
@@ -120,7 +119,7 @@ The runner performs **no analysis logic**.
 
 ---
 
-## Step 5 — Inspect Results
+## Step 6 — Inspect Results
 
 ### JSON Results
 
@@ -147,9 +146,9 @@ Directory layout typically follows:
 ```
 output/
  ├─ results.json
- └─ plots/
-     ├─ spectral/
-     └─ time_frequency/
+ └─ visualizations/
+     ├─ image1.png
+     └─ ImageN.png
 ```
 
 ---
